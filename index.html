@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>requestAnimationFrame Button</title>
+
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#111;
+}
+
+button{
+    padding:15px 40px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#ff4b7d;
+    color:white;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<button id="btn">Кнопка</button>
+
+<script>
+let button = document.getElementById("btn");
+let scale = 1;
+let direction = 1;
+
+function animate(){
+
+    scale += 0.01 * direction;
+
+    if(scale > 1.2 || scale < 1){
+        direction *= -1;
+    }
+
+    button.style.transform = "scale(" + scale + ")";
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
